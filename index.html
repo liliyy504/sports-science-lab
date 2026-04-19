@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>مختبر علوم الرياضة - جامعة الفيوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--surface:#151820;--card:#1c2030;--border:#252a3a;--accent:#00e5c3;--a2:#ff4d6d;--a3:#ffd166;--a4:#6c63ff;--a5:#06d6a0;--text:#e8eaf0;--muted:#6b7280;--sw:250px;--inp-bg:#0d0f14;--inp-border:#252a3a}
+@media(prefers-color-scheme:light){:root{--bg:#f0f4f8;--surface:#fff;--card:#fff;--border:#dde6f0;--text:#1a2535;--muted:#6b7280;--inp-bg:#f8faff;--inp-border:#dde6f0}}
+.theme-light{--bg:#f0f4f8;--surface:#fff;--card:#fff;--border:#dde6f0;--text:#1a2535;--muted:#6b7280;--inp-bg:#f8faff;--inp-border:#dde6f0}
+.theme-dark{--bg:#0d0f14;--surface:#151820;--card:#1c2030;--border:#252a3a;--text:#e8eaf0;--muted:#6b7280;--inp-bg:#0d0f14;--inp-border:#252a3a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);direction:rtl;min-height:100vh;display:flex;transition:background .3s,color .3s}
+.sidebar{width:var(--sw);background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;position:fixed;right:0;top:0;bottom:0;z-index:100;overflow-y:auto;transition:transform .3s ease}
+.sidebar::-webkit-scrollbar{width:3px}.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border)}
+.sb-logo .uni{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.sb-logo .col{font-size:14px;font-weight:900;color:var(--text);line-height:1.4}
+.sb-logo .en{font-size:9px;color:var(--muted);margin-top:2px;font-family:'Space Mono',monospace}
+.sb-sec{font-size:9px;font-weight:700;color:var(--muted);letter-spacing:2px;padding:13px 18px 5px;text-transform:uppercase}
+.sb-item{display:flex;align-items:center;gap:10px;padding:12px 18px;cursor:pointer;transition:all .18s;border-right:3px solid transparent;font-size:14px;font-weight:600;color:var(--muted)}
+.sb-item:hover{background:rgba(0,229,195,.06);color:var(--text)}
+.sb-item.active{background:rgba(0,229,195,.09);color:var(--accent);border-right-color:var(--accent)}
+.sb-item .ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--bg)}
+.sb-item.active .ico{background:rgba(0,229,195,.15)}
+.sb-persons{display:none;flex-direction:column}
+.sb-persons.open{display:flex}
+.sb-person{padding:8px 18px 8px 48px;font-size:13px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:10px;transition:color .15s}
+.sb-person:hover{color:var(--text)}
+.sb-person.active{color:var(--accent);font-weight:700}
+.sb-person .av{width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--accent);flex-shrink:0}
+.sb-manage{display:flex;gap:6px;padding:8px 18px 12px}
+.sb-manage button{flex:1;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;padding:8px;border-radius:8px;border:none;cursor:pointer;transition:opacity .2s}
+.sb-manage button:hover{opacity:.8}
+.add-btn{background:rgba(0,229,195,.15);color:var(--accent)}
+.rem-btn{background:rgba(255,77,109,.12);color:var(--a2)}
+.sb-bottom{margin-top:auto;padding:16px 18px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
+.theme-toggle{display:flex;align-items:center;justify-content:space-between}
+.theme-toggle span{font-size:12px;color:var(--muted);font-weight:700}
+.toggle-wrap{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:24px;padding:3px}
+.toggle-btn{padding:6px 12px;border-radius:18px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'Cairo',sans-serif;color:var(--muted);background:transparent;transition:all .2s}
+.toggle-btn.on{background:var(--accent);color:#0d0f14}
+.save-ind{font-size:12px;text-align:center;color:var(--muted);font-family:'Space Mono',monospace}
+.save-ind.ok{color:var(--accent)}
+.print-btn{background:linear-gradient(135deg,var(--accent),#00a896);border:none;color:#0d0f14;padding:12px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:900;cursor:pointer}
+.print-btn:hover{opacity:.85}
+.clear-btn{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.2);color:var(--a2);padding:10px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.main{margin-right:var(--sw);flex:1;min-height:100vh;transition:margin .3s ease}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:18px;font-weight:900;color:var(--text)}
+.topbar-sub{font-size:11px;color:var(--muted);font-family:'Space Mono',monospace;margin-top:4px}
+.topbar-badge{background:rgba(0,229,195,.1);border:1px solid rgba(0,229,195,.25);color:var(--accent);padding:6px 16px;border-radius:24px;font-size:11px;font-weight:700;font-family:'Space Mono',monospace}
+.content{padding:20px;display:none}
+.content.active{display:block}
+.sec-hd{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.sec-hd .line{width:5px;height:30px;border-radius:3px;background:var(--accent)}
+.sec-hd h2{font-size:18px;font-weight:900;color:var(--text)}
+.sec-hd p{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:20px}
+.card-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:rgba(0,229,195,.03)}
+.card-head h3{font-size:14px;font-weight:800;color:var(--text)}
+.dot-a{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.card-body{padding:18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.fg4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px 20px}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.f input,.f select,.f textarea{background:var(--inp-bg);border:1.5px solid var(--inp-border);border-radius:10px;padding:12px 14px;font-family:'Cairo',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s;width:100%}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,195,.07)}
+.f select option{background:var(--card)}
+.f textarea{resize:vertical;min-height:70px}
+.stats-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.sbox{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 8px;text-align:center;position:relative;overflow:hidden}
+.sbox::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.sbox.sp::before{background:var(--a2)}.sbox.en::before{background:var(--accent)}.sbox.pw::before{background:var(--a3)}.sbox.ag::before{background:var(--a4)}.sbox.fl::before{background:var(--a5)}
+.sbox .ico{font-size:22px;margin-bottom:6px}
+.sbox .val{font-size:22px;font-weight:900;font-family:'Space Mono',monospace}
+.sbox.sp .val{color:var(--a2)}.sbox.en .val{color:var(--accent)}.sbox.pw .val{color:var(--a3)}.sbox.ag .val{color:var(--a4)}.sbox.fl .val{color:var(--a5)}
+.sbox .lbl{font-size:10px;color:var(--muted);margin-top:4px;font-weight:700}
+.rt{width:100%;border-collapse:collapse;font-size:13px}
+.rt thead th{background:var(--bg);color:var(--muted);padding:12px 10px;font-size:11px;font-weight:700;text-align:center;border-bottom:1px solid var(--border)}
+.rt thead th:first-child{text-align:right}
+.rt tbody tr{border-bottom:1px solid rgba(37,42,58,.5)}
+.rt tbody tr:hover{background:rgba(0,229,195,.03)}
+.rt tbody td{padding:12px 10px;text-align:center;vertical-align:middle}
+.rt tbody td:first-child{text-align:right}
+.rt input[type=number]{background:var(--inp-bg);border:1.5px solid var(--inp-border);border-radius:8px;padding:8px 5px;font-family:'Space Mono',monospace;font-size:12px;color:var(--text);outline:none;width:75px;text-align:center}
+.rt input[type=number]:focus{border-color:var(--accent)}
+.best-cell{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--accent)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:24px;font-size:11px;font-weight:700}
+.tag.sp{background:rgba(255,77,109,.12);color:var(--a2)}.tag.en{background:rgba(0,229,195,.1);color:var(--accent)}.tag.pw{background:rgba(255,209,102,.12);color:var(--a3)}.tag.ag{background:rgba(108,99,255,.12);color:var(--a4)}.tag.fl{background:rgba(6,214,160,.12);color:var(--a5)}
+.ovt{width:100%;border-collapse:collapse;font-size:13px}
+.ovt thead th{background:var(--bg);color:var(--muted);padding:12px;font-size:11px;font-weight:700;text-align:center;border-bottom:2px solid var(--border)}
+.ovt thead th:first-child{text-align:right}
+.ovt tbody tr{border-bottom:1px solid var(--border)}
+.ovt tbody tr:hover{background:rgba(0,229,195,.03)}
+.ovt tbody td{padding:12px;text-align:center}
+.ovt tbody td:first-child{text-align:right}
+.ov-name{display:flex;align-items:center;gap:10px}
+.ov-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--a4),var(--accent));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;flex-shrink:0}
+.ov-num{font-family:'Space Mono',monospace;font-size:13px}
+/* ANTHRO */
+.at-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.at{width:100%;border-collapse:collapse;font-size:13px}
+.at thead th{background:var(--bg);color:var(--muted);padding:10px 8px;font-size:11px;font-weight:700;text-align:center;border-bottom:2px solid var(--border);white-space:nowrap}
+.at thead th:first-child{text-align:right;font-family:'Cairo',sans-serif;min-width:120px;position:sticky;right:0;background:var(--bg);z-index:2}
+.at .sep td{background:rgba(0,229,195,.05)!important;color:var(--accent)!important;font-size:10px!important;font-weight:900!important;letter-spacing:2px!important;padding:5px 10px!important;text-align:right!important;border-top:1px solid rgba(0,229,195,.15)!important}
+.at .sep td:first-child{position:sticky;right:0;z-index:1}
+.at tbody tr{border-bottom:1px solid rgba(37,42,58,.5)}
+.at tbody tr:hover{background:rgba(0,229,195,.02)}
+.at tbody td{padding:6px 8px;text-align:center;vertical-align:middle}
+.at tbody td:first-child{text-align:right;color:var(--muted);font-size:12px;font-weight:600;padding-right:10px;position:sticky;right:0;background:var(--card);z-index:1;white-space:nowrap}
+.at tbody tr:hover td:first-child{background:rgba(0,229,195,.03)}
+.at-name-inp{background:var(--inp-bg);border:1.5px solid var(--inp-border);border-radius:8px;padding:8px 10px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:var(--accent);outline:none;width:100%;text-align:center;transition:border-color .2s;min-width:80px}
+.at-name-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,229,195,.08)}
+.at-inp{background:var(--inp-bg);border:1.5px solid var(--inp-border);border-radius:7px;padding:6px 4px;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--text);outline:none;width:70px;text-align:center;transition:border-color .2s}
+.at-inp:focus{border-color:var(--accent);background:rgba(0,229,195,.04)}
+.at-inp.hi{color:var(--a3);font-size:15px}
+/* anthro manage bar */
+.at-manage{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.at-manage button{font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;padding:7px 14px;border-radius:8px;border:none;cursor:pointer;transition:opacity .2s}
+.at-manage button:hover{opacity:.8}
+.at-manage .at-add{background:rgba(0,229,195,.15);color:var(--accent)}
+.at-manage .at-rem{background:rgba(255,77,109,.12);color:var(--a2)}
+.at-manage span{font-size:11px;color:var(--muted);font-family:'Space Mono',monospace}
+/* person strip */
+.pstrip{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 20px;margin-bottom:20px}
+.pstrip .av-big{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--a4),var(--accent));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff;flex-shrink:0}
+.pstrip h3{font-size:18px;font-weight:900;color:var(--text);margin-bottom:4px}
+.pstrip span{font-size:12px;color:var(--muted)}
+.note-box{background:rgba(0,229,195,.04);border:1px solid rgba(0,229,195,.13);border-radius:12px;padding:14px 18px;font-size:13px;color:var(--muted);margin-top:16px}
+.note-box strong{color:var(--accent)}
+/* test cards */
+.tests-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.tc{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .2s}
+.tc:hover{transform:translateY(-4px)}
+.tc.wide{grid-column:1/-1}
+.tc-top{padding:20px;position:relative;overflow:hidden}
+.tc-top::after{content:'';position:absolute;top:-20px;left:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.06)}
+.big-ico{font-size:34px;margin-bottom:10px;display:block}
+.t-num{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;opacity:.7;font-family:'Space Mono',monospace}
+.t-name{font-size:16px;font-weight:900;color:#fff;margin-bottom:4px}
+.t-en{font-size:10.5px;opacity:.6;font-family:'Space Mono',monospace}
+.tc.c1 .tc-top{background:linear-gradient(135deg,#7b0d1e,#c62a47)}
+.tc.c2 .tc-top{background:linear-gradient(135deg,#005f56,#00a896)}
+.tc.c3 .tc-top{background:linear-gradient(135deg,#7b4f00,#e09f00)}
+.tc.c4 .tc-top{background:linear-gradient(135deg,#1c1484,#4b44c7)}
+.tc.c5 .tc-top{background:linear-gradient(135deg,#003f3f,#00967d)}
+.tc-rows{padding:0 18px 12px}
+.tc-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px}
+.tc-row:last-child{border-bottom:none}
+.tc-row .rl{color:var(--muted);font-weight:700;font-size:11.5px}
+.tc-row .rv{color:var(--text);font-weight:600}
+/* photos */
+.drop-zone{border:2px dashed var(--border);border-radius:20px;padding:50px 20px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:22px}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--accent);background:rgba(0,229,195,.04)}
+.dz-ico{font-size:52px;margin-bottom:15px;display:block}
+.drop-zone h3{font-size:18px;font-weight:900;color:var(--text);margin-bottom:8px}
+.drop-zone p{font-size:13px;color:var(--muted)}
+.dz-btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:var(--accent);color:#0d0f14;border:none;padding:12px 28px;border-radius:30px;font-family:'Cairo',sans-serif;font-size:14px;font-weight:900;cursor:pointer}
+.ph-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.ph-toolbar label{font-size:13px;font-weight:700;color:var(--muted)}
+.ph-toolbar select{background:var(--inp-bg);border:1.5px solid var(--inp-border);border-radius:10px;padding:10px 12px;font-family:'Cairo',sans-serif;font-size:13px;color:var(--text);outline:none}
+.ph-toolbar select option{background:var(--card)}
+.ph-count{font-size:12px;color:var(--accent);font-weight:700;font-family:'Space Mono',monospace}
+.clr-ph-btn{margin-right:auto;background:rgba(255,77,109,.1);color:var(--a2);border:1px solid rgba(255,77,109,.18);padding:8px 16px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;cursor:pointer}
+.photos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.ph-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .2s;position:relative}
+.ph-card:hover{transform:translateY(-4px)}
+.ph-card img{width:100%;height:130px;object-fit:cover;cursor:pointer;display:block}
+.ph-card .pi{padding:12px}
+.pname{font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:8px}
+.ph-card select{width:100%;background:var(--inp-bg);border:1.5px solid var(--inp-border);border-radius:8px;padding:6px 8px;font-family:'Cairo',sans-serif;font-size:11.5px;color:var(--muted);outline:none}
+.del-ph{position:absolute;top:8px;left:8px;background:rgba(255,77,109,.88);color:#fff;border:none;width:28px;height:28px;border-radius:50%;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.ph-card:hover .del-ph{opacity:1}
+.empty-ph{text-align:center;padding:60px;color:var(--muted);font-size:14px;grid-column:1/-1}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:999;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:90vh;border-radius:14px;object-fit:contain}
+.lb-close{position:fixed;top:20px;left:20px;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.2);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menu-toggle{display:none;background:var(--accent);border:none;color:#0d0f14;font-size:22px;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;cursor:pointer;margin-left:14px;flex-shrink:0}
+@media print{
+  .sidebar,.topbar,.menu-toggle{display:none!important}
+  .main{margin-right:0!important}
+  .content{display:block!important;padding:12px!important}
+  body{background:#fff!important;color:#000!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card{background:#fff!important;border:1px solid #ddd!important;break-inside:avoid}
+  .card-head{background:#f0f5fb!important}.card-head h3,.pstrip h3{color:#1a2e4a!important}
+  .pstrip{background:#f0f5fb!important;border:1px solid #ddd!important}
+  .sbox{background:#f0f5fb!important;border:1px solid #ddd!important;break-inside:avoid}
+  .sbox.sp{border-top:3px solid #ff4d6d!important}.sbox.en{border-top:3px solid #00e5c3!important}
+  .sbox.pw{border-top:3px solid #ffd166!important}.sbox.ag{border-top:3px solid #6c63ff!important}.sbox.fl{border-top:3px solid #06d6a0!important}
+  .sbox.sp .val{color:#c62828!important}.sbox.en .val{color:#00695c!important}.sbox.pw .val{color:#e65100!important}.sbox.ag .val{color:#1565c0!important}.sbox.fl .val{color:#2e7d32!important}
+  .rt thead th,.at thead th,.ovt thead th{background:#1a2e4a!important;color:#fff!important}
+  .rt .best-cell{color:#00695c!important}
+  .at .sep td{background:#e0f7f5!important;color:#00695c!important}
+  .at-inp{border:1px solid #ccc!important;background:#fff!important;color:#000!important}
+  .at-inp.hi{color:#e65100!important}
+  .at-name-inp{border:1px solid #ccc!important;background:#f0f5fb!important;color:#1565c0!important}
+  .tag.sp{background:#fde8ea!important;color:#c62828!important}.tag.en{background:#e0f7f5!important;color:#00695c!important}
+  .tag.pw{background:#fff8e1!important;color:#e65100!important}.tag.ag{background:#e8eaf6!important;color:#1565c0!important}.tag.fl{background:#e8f5e9!important;color:#2e7d32!important}
+  .tc.c1 .tc-top{background:linear-gradient(135deg,#b71c1c,#e53935)!important}
+  .tc.c2 .tc-top{background:linear-gradient(135deg,#004d40,#00897b)!important}
+  .tc.c3 .tc-top{background:linear-gradient(135deg,#e65100,#fb8c00)!important}
+  .tc.c4 .tc-top{background:linear-gradient(135deg,#1a237e,#3949ab)!important}
+  .tc.c5 .tc-top{background:linear-gradient(135deg,#006064,#00acc1)!important}
+  .ov-av{background:linear-gradient(135deg,#3949ab,#00897b)!important}
+  .note-box{background:#e0f7f5!important;border:1px solid #b2dfdb!important;color:#004d40!important}
+  .note-box strong{color:#00695c!important}
+  .pblock{page-break-after:always}.pblock:last-child{page-break-after:auto}
+  .at-manage,.at-wrap .at thead th:first-child{position:static!important}
+}
+@media(max-width:768px){
+  .menu-toggle{display:flex}
+  .sidebar{transform:translateX(100%);box-shadow:-5px 0 20px rgba(0,0,0,.15);width:280px}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-right:0!important;width:100%}
+  .topbar{padding:12px 16px}
+  .topbar-title{font-size:16px}
+  .topbar-badge{padding:4px 10px;font-size:10px}
+  .content{padding:14px}
+  .sec-hd h2{font-size:16px}
+  .fg,.fg4{grid-template-columns:1fr!important;gap:14px}
+  .stats-strip{grid-template-columns:repeat(2,1fr);gap:10px}
+  .tests-grid{grid-template-columns:1fr!important}
+  .tc.wide{grid-column:auto}
+  .rt input[type=number]{width:58px;padding:6px 2px}
+  .at-inp{width:62px;font-size:12px}
+  .at-inp.hi{width:70px}
+  .drop-zone{padding:30px 15px}
+  .dz-ico{font-size:40px}
+  .ph-toolbar{flex-direction:column;align-items:flex-start}
+  .clr-ph-btn{margin-right:0;width:100%}
+}
+@media(max-width:480px){
+  .stats-strip{grid-template-columns:1fr}
+  .pstrip{flex-direction:column;text-align:center}
+  .pstrip .av-big{margin-bottom:8px}
+  .rt{font-size:11px}
+  .rt input[type=number]{width:48px}
+  .tag{padding:3px 6px;font-size:9px}
+}
+</style>
+</head>
+<body id="body">
+
+<aside class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="uni">FAYOUM UNIVERSITY</div>
+    <div class="col">كلية علوم الرياضة</div>
+    <div class="en">Sports Sciences Lab System</div>
+  </div>
+  <div class="sb-sec">الاقسام</div>
+  <div class="sb-item active" id="nav-overview" onclick="goPage('overview',this)"><div class="ico">📊</div>نظرة عامة</div>
+  <div class="sb-item" id="nav-lab" onclick="goPage('lab',this);toggleP('plist-lab')"><div class="ico">🧪</div>بطاقات المختبر</div>
+  <div class="sb-persons" id="plist-lab"></div>
+  <div class="sb-manage">
+    <button class="add-btn" onclick="addPerson()">+ اضافة</button>
+    <button class="rem-btn" onclick="removePerson()">- حذف</button>
+  </div>
+  <div class="sb-item" id="nav-follow" onclick="goPage('follow',this);toggleP('plist-follow')"><div class="ico">📋</div>استمارات المتابعة</div>
+  <div class="sb-persons" id="plist-follow"></div>
+  <div class="sb-item" id="nav-tests" onclick="goPage('tests',this)"><div class="ico">🏃</div>بطاقات الاختبارات</div>
+  <div class="sb-item" id="nav-anthro" onclick="goPage('anthro',this)"><div class="ico">📐</div>القياسات الانثروبومترية</div>
+  <div class="sb-item" id="nav-photos" onclick="goPage('photos',this)"><div class="ico">🖼️</div>معرض الصور</div>
+  <div class="sb-bottom">
+    <div class="theme-toggle">
+      <span>المظهر</span>
+      <div class="toggle-wrap">
+        <button class="toggle-btn" id="th-auto" onclick="setTheme('auto')">تلقائي</button>
+        <button class="toggle-btn" id="th-light" onclick="setTheme('light')">☀️</button>
+        <button class="toggle-btn" id="th-dark" onclick="setTheme('dark')">🌙</button>
+      </div>
+    </div>
+    <div class="save-ind" id="save-ind">● حفظ تلقائي مفعّل</div>
+    <button class="print-btn" onclick="window.print()">🖨️ طباعة الملف</button>
+    <button class="clear-btn" onclick="clearAll()">🗑️ مسح كل البيانات</button>
+  </div>
+</aside>
+
+<div class="main">
+  <div class="topbar">
+    <div style="display:flex;align-items:center">
+      <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <div>
+        <div class="topbar-title" id="page-title">نظرة عامة</div>
+        <div class="topbar-sub">Faculty of Sports Sciences · Fayoum University</div>
+      </div>
+    </div>
+    <div class="topbar-badge" id="page-badge">DASHBOARD</div>
+  </div>
+
+  <div class="content active" id="c-overview">
+    <div class="sec-hd"><div class="line"></div><div><h2>لوحة النتائج الكاملة</h2><p>ملخص اداء جميع المشاركين</p></div></div>
+    <div class="card">
+      <div class="card-head"><div class="dot-a"></div><h3>جدول ملخص النتائج</h3></div>
+      <div class="card-body" style="padding:0;overflow-x:auto">
+        <table class="ovt">
+          <thead><tr><th>#</th><th>الاسم</th><th><span class="tag sp">⚡ السرعة</span></th><th><span class="tag en">🔥 التحمل</span></th><th><span class="tag pw">💥 القدرة</span></th><th><span class="tag ag">🏃 الرشاقة</span></th><th><span class="tag fl">🤸 المرونة</span></th></tr></thead>
+          <tbody id="ov-body"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="note-box"><strong>💾 حفظ تلقائي:</strong> كل البيانات تُحفظ في المتصفح — ارجع للصفحة وستجد بياناتك.</div>
+  </div>
+
+  <div class="content" id="c-lab">
+    <div class="sec-hd"><div class="line"></div><div><h2>بطاقات تسجيل بيانات المختبر</h2><p>Laboratory Data Registration Cards</p></div></div>
+    <div id="lab-cont"></div>
+  </div>
+
+  <div class="content" id="c-follow">
+    <div class="sec-hd"><div class="line"></div><div><h2>استمارات المتابعة البدنية</h2><p>Individual Physical Follow-up Forms</p></div></div>
+    <div id="follow-cont"></div>
+  </div>
+
+  <div class="content" id="c-tests">
+    <div class="sec-hd"><div class="line"></div><div><h2>دليل الاختبارات البدنية</h2><p>Physical Test Reference Guide</p></div></div>
+    <div class="tests-grid">
+      <div class="tc c1"><div class="tc-top"><span class="big-ico">⚡</span><div class="t-num">TEST 01 · SPEED</div><div class="t-name">السرعة — عدو 30 متر</div><div class="t-en">30-Meter Sprint Test</div></div><div class="tc-rows"><div class="tc-row"><span class="rl">الغرض</span><span class="rv">قياس السرعة الانتقالية</span></div><div class="tc-row"><span class="rl">الادوات</span><span class="rv">ساعة ايقاف + مسافة 30م</span></div><div class="tc-row"><span class="rl">الاداء</span><span class="rv">الجري باقصى سرعة من الاشارة</span></div><div class="tc-row"><span class="rl">التسجيل</span><span class="rv">الزمن بالثانية · اقل = افضل</span></div></div></div>
+      <div class="tc c2"><div class="tc-top"><span class="big-ico">🔥</span><div class="t-num">TEST 02 · ENDURANCE</div><div class="t-name">التحمل — Sit-ups</div><div class="t-en">Muscular Endurance Test</div></div><div class="tc-rows"><div class="tc-row"><span class="rl">الغرض</span><span class="rv">قياس التحمل العضلي</span></div><div class="tc-row"><span class="rl">الادوات</span><span class="rv">ارض مستوية</span></div><div class="tc-row"><span class="rl">الاداء</span><span class="rv">اكبر عدد جلسات في 30 ثانية</span></div><div class="tc-row"><span class="rl">التسجيل</span><span class="rv">عدد التكرارات · اكبر = افضل</span></div></div></div>
+      <div class="tc c3"><div class="tc-top"><span class="big-ico">💥</span><div class="t-num">TEST 03 · POWER</div><div class="t-name">القدرة — Sargent Jump</div><div class="t-en">Vertical Jump Test</div></div><div class="tc-rows"><div class="tc-row"><span class="rl">الغرض</span><span class="rv">قياس القدرة العضلية للرجلين</span></div><div class="tc-row"><span class="rl">الادوات</span><span class="rv">حائط + طباشير</span></div><div class="tc-row"><span class="rl">الاداء</span><span class="rv">القفز لاعلى نقطة ممكنة</span></div><div class="tc-row"><span class="rl">التسجيل</span><span class="rv">بالسنتيمتر · اكبر = افضل</span></div></div></div>
+      <div class="tc c4"><div class="tc-top"><span class="big-ico">🏃</span><div class="t-num">TEST 04 · AGILITY</div><div class="t-name">الرشاقة — T-Test</div><div class="t-en">T-Test Agility</div></div><div class="tc-rows"><div class="tc-row"><span class="rl">الغرض</span><span class="rv">قياس الرشاقة والتغيير السريع</span></div><div class="tc-row"><span class="rl">الادوات</span><span class="rv">4 اقماع</span></div><div class="tc-row"><span class="rl">الاداء</span><span class="rv">امام - يمين - شمال - رجوع</span></div><div class="tc-row"><span class="rl">التسجيل</span><span class="rv">بالزمن · اقل = افضل</span></div></div></div>
+      <div class="tc c5 wide"><div class="tc-top" style="display:flex;align-items:center;gap:16px"><span class="big-ico" style="margin-bottom:0">🤸</span><div><div class="t-num">TEST 05 · FLEXIBILITY</div><div class="t-name">المرونة — ثني الجذع من الجلوس</div><div class="t-en">Sit and Reach Test</div></div></div><div class="tc-rows" style="display:grid;grid-template-columns:1fr 1fr"><div class="tc-row"><span class="rl">الغرض</span><span class="rv">مرونة الجذع والرجلين</span></div><div class="tc-row"><span class="rl">الادوات</span><span class="rv">مسطرة / صندوق المرونة</span></div><div class="tc-row"><span class="rl">الاداء</span><span class="rv">مد اليدين للامام قدر الامكان</span></div><div class="tc-row"><span class="rl">التسجيل</span><span class="rv">بالسنتيمتر · ابعد = افضل</span></div></div></div>
+    </div>
+  </div>
+
+  <div class="content" id="c-anthro">
+    <div class="sec-hd"><div class="line"></div><div><h2>القياسات الانثروبومترية</h2><p>الاسماء والارقام والاشخاص كلهم قابلين للتعديل</p></div></div>
+    <div class="at-manage">
+      <button class="at-add" onclick="addAnthroCol()">+ اضافة شخص</button>
+      <button class="at-rem" onclick="removeAnthroCol()">- حذف اخر شخص</button>
+      <span id="at-count"></span>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="dot-a"></div><h3>📏 اطوال الجسم (سم)</h3></div>
+      <div class="card-body" style="padding:0"><div class="at-wrap"><table class="at" id="at-len"><thead><tr id="at-len-head"><th>جزء الجسم</th></tr></thead><tbody id="at-len-body"></tbody></table></div></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="dot-a"></div><h3>📐 محيط اجزاء الجسم (سم)</h3></div>
+      <div class="card-body" style="padding:0"><div class="at-wrap"><table class="at" id="at-cir"><thead><tr id="at-cir-head"><th>جزء الجسم</th></tr></thead><tbody id="at-cir-body"></tbody></table></div></div>
+    </div>
+    <div class="note-box"><strong>✏️ قابل للتعديل بالكامل:</strong> الاسماء والارقام والاشخاص — اضغط على اي شيء وعدّله مباشرة.</div>
+  </div>
+
+  <div class="content" id="c-photos">
+    <div class="sec-hd"><div class="line"></div><div><h2>معرض الصور</h2><p>Photo Gallery</p></div></div>
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="event.preventDefault();this.classList.add('drag-over')" ondragleave="this.classList.remove('drag-over')" ondrop="handleDrop(event)">
+      <span class="dz-ico">📸</span>
+      <h3>اسحب الصور هنا او اضغط للرفع</h3>
+      <p>JPG - PNG - WEBP</p>
+      <button class="dz-btn" onclick="event.stopPropagation();document.getElementById('fileInput').click()">📂 اختر صور</button>
+      <input type="file" id="fileInput" multiple accept="image/*" style="display:none" onchange="handleFiles(this.files)"/>
+    </div>
+    <div class="ph-toolbar" id="ph-toolbar" style="display:none">
+      <label>تصفية:</label>
+      <select id="filterCat" onchange="renderPhotos()">
+        <option value="">كل الصور</option>
+        <option>اختبار السرعة</option><option>اختبار التحمل</option><option>اختبار القدرة</option>
+        <option>اختبار الرشاقة</option><option>اختبار المرونة</option><option>قياسات انثروبومترية</option><option>اخرى</option>
+      </select>
+      <span class="ph-count" id="ph-count"></span>
+      <button class="clr-ph-btn" onclick="clearPhotos()">🗑️ حذف الكل</button>
+    </div>
+    <div class="photos-grid" id="ph-grid"><div class="empty-ph">لا توجد صور بعد 📷</div></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb" onclick="closeLB()">
+  <button class="lb-close" onclick="closeLB()">✕</button>
+  <img id="lb-img" src="" alt=""/>
+</div>
+
+<script>
+const KEY='sportslab_v6';
+const LB_IDX=[0,3];
+const PAGES={overview:{title:'نظرة عامة',badge:'DASHBOARD'},lab:{title:'بطاقات المختبر',badge:'LAB CARDS'},follow:{title:'استمارات المتابعة',badge:'FOLLOW-UP'},tests:{title:'دليل الاختبارات',badge:'TEST GUIDE'},anthro:{title:'القياسات الانثروبومترية',badge:'ANTHROPOMETRIC'},photos:{title:'معرض الصور',badge:'GALLERY'}};
+const TESTS_DEF=[
+  {cls:'sp',emoji:'⚡',label:'السرعة',name:'عدو 30 متر',unit:'ث',step:'0.01'},
+  {cls:'en',emoji:'🔥',label:'التحمل',name:'الجلوس من الرقود (Sit-ups)',unit:'تكرار',step:'1'},
+  {cls:'pw',emoji:'💥',label:'القدرة',name:'الوثب العمودي (Sargent)',unit:'سم',step:'1'},
+  {cls:'ag',emoji:'🏃',label:'الرشاقة',name:'اختبار T',unit:'ث',step:'0.01'},
+  {cls:'fl',emoji:'🤸',label:'المرونة',name:'ثني الجذع (Sit & Reach)',unit:'سم',step:'1'},
+];
+const AT_LEN_ROWS=[
+  {label:'الطول الكلي',hi:true,sep:false},
+  {label:'الطرف العلوي',sep:true},
+  {label:'الذراع (كامل)',hi:false,sep:false},
+  {label:'العضد',hi:false,sep:false},
+  {label:'الساعد',hi:false,sep:false},
+  {label:'الكف',hi:false,sep:false},
+  {label:'الطرف السفلي',sep:true},
+  {label:'الفخذ',hi:false,sep:false},
+  {label:'الساق',hi:false,sep:false},
+  {label:'القدم',hi:false,sep:false},
+];
+const AT_CIR_ROWS=[
+  {label:'الجذع',sep:true},
+  {label:'الرقبة',hi:false,sep:false},
+  {label:'الصدر',hi:false,sep:false},
+  {label:'الحوض',hi:false,sep:false},
+  {label:'الطرف العلوي',sep:true},
+  {label:'العضد',hi:false,sep:false},
+  {label:'الساعد',hi:false,sep:false},
+  {label:'الطرف السفلي',sep:true},
+  {label:'الفخذ',hi:false,sep:false},
+  {label:'الساق',hi:false,sep:false},
+];
+
+let state=loadState();
+let photos=state.photos||[];
+let saveTimer=null;
+
+function defaultPerson(){
+  return{
+    lab:{code:'',name:'',age:'',dob:'',gender:'',ageGroup:'',address:'',contact:'',level:'',goal:'',height:'',weight:'',regDate:'',recorder:''},
+    follow:{name:'',code:'',age:'',dob:'',trainAge:'',position:'',height:'',testDate:'',notes:'',tries:Array.from({length:5},()=>['','',''])}
+  };
+}
+function defaultState(){
+  return{
+    persons:Array.from({length:1},()=>defaultPerson()),
+    photos:[],theme:'auto',
+    anthroNames:[''],
+    anthroLen:AT_LEN_ROWS.map(r=>r.sep?null:['']),
+    anthroCir:AT_CIR_ROWS.map(r=>r.sep?null:[''])
+  };
+}
+function loadState(){
+  try{const s=localStorage.getItem(KEY);if(s){const p=JSON.parse(s);if(!p.anthroNames)p.anthroNames=[''];return p;}}catch(e){}
+  return defaultState();
+}
+function saveState(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{
+    try{
+      state.photos=photos;
+      localStorage.setItem(KEY,JSON.stringify(state));
+      const el=document.getElementById('save-ind');
+      el.textContent='✓ تم الحفظ';el.className='save-ind ok';
+      setTimeout(()=>{el.textContent='● حفظ تلقائي مفعّل';el.className='save-ind';},2000);
+    }catch(e){console.warn(e);}
+  },600);
+}
+function clearAll(){if(!confirm('حذف كل البيانات؟'))return;localStorage.removeItem(KEY);location.reload();}
+
+/* THEME */
+function setTheme(t){
+  state.theme=t;applyTheme();
+  ['th-auto','th-light','th-dark'].forEach(id=>document.getElementById(id).classList.remove('on'));
+  document.getElementById('th-'+t).classList.add('on');
+  saveState();
+}
+function applyTheme(){
+  const b=document.getElementById('body');
+  b.classList.remove('theme-light','theme-dark');
+  if(state.theme==='light')b.classList.add('theme-light');
+  else if(state.theme==='dark')b.classList.add('theme-dark');
+}
+
+/* NAV */
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');}
+function closeMob(){if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('open');}
+function goPage(page,el){
+  document.querySelectorAll('.content').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('c-'+page).classList.add('active');
+  (el||document.getElementById('nav-'+page)).classList.add('active');
+  document.getElementById('page-title').textContent=PAGES[page].title;
+  document.getElementById('page-badge').textContent=PAGES[page].badge;
+  closeMob();
+}
+function toggleP(id){document.getElementById(id).classList.toggle('open');}
+function selectPerson(idx){
+  ['lab','follow'].forEach(type=>{
+    document.querySelectorAll('#plist-'+type+' .sb-person').forEach(p=>p.classList.remove('active'));
+    const b=document.getElementById('sbp-'+type+'-'+idx);if(b)b.classList.add('active');
+    document.querySelectorAll('#'+type+'-cont .pblock').forEach(b=>b.style.display='none');
+    const bl=document.getElementById(type+'-p-'+idx);if(bl)bl.style.display='block';
+  });
+  closeMob();
+}
+
+/* PERSONS */
+function addPerson(){
+  state.persons.push(defaultPerson());
+  // also add a column to anthro tables
+  const idx=state.persons.length-1;
+  state.anthroNames.push('');
+  state.anthroLen.forEach((r,i)=>{if(r!==null)r.push('');});
+  state.anthroCir.forEach((r,i)=>{if(r!==null)r.push('');});
+  rebuildPersonUI(idx);
+  rebuildAnthroTables();
+  selectPerson(idx);
+  saveState();
+}
+function removePerson(){
+  const n=state.persons.length;
+  if(n<=1){alert('لازم يكون فيه شخص واحد على الاقل.');return;}
+  if(!confirm('حذف اخر شخص؟'))return;
+  state.persons.pop();
+  state.anthroNames.pop();
+  state.anthroLen.forEach(r=>{if(r!==null)r.pop();});
+  state.anthroCir.forEach(r=>{if(r!==null)r.pop();});
+  ['lab','follow'].forEach(type=>{
+    const old=document.getElementById(type+'-p-'+(n-1));if(old)old.remove();
+    const oldB=document.getElementById('sbp-'+type+'-'+(n-1));if(oldB)oldB.remove();
+  });
+  const ovR=document.getElementById('ov-row-'+(n-1));if(ovR)ovR.remove();
+  rebuildAnthroTables();
+  selectPerson(n-2);
+  saveState();
+}
+
+/* ANTHRO COLUMNS (independent) */
+function addAnthroCol(){
+  state.anthroNames.push('');
+  state.anthroLen.forEach(r=>{if(r!==null)r.push('');});
+  state.anthroCir.forEach(r=>{if(r!==null)r.push('');});
+  rebuildAnthroTables();
+  saveState();
+}
+function removeAnthroCol(){
+  if(state.anthroNames.length<=1){alert('لازم يكون فيه عمود واحد على الاقل.');return;}
+  if(!confirm('حذف اخر عمود من جدول القياسات؟'))return;
+  state.anthroNames.pop();
+  state.anthroLen.forEach(r=>{if(r!==null)r.pop();});
+  state.anthroCir.forEach(r=>{if(r!==null)r.pop();});
+  rebuildAnthroTables();
+  saveState();
+}
+
+/* BUILD OVERVIEW */
+function buildOverview(){
+  const tbody=document.getElementById('ov-body');
+  tbody.innerHTML='';
+  state.persons.forEach((p,i)=>{
+    const tr=document.createElement('tr');
+    tr.id='ov-row-'+i;
+    const nm=p.lab.name||p.follow.name||('شخص '+(i+1));
+    tr.innerHTML='<td><span style="font-family:Space Mono,monospace;color:var(--muted);font-size:11px">'+String(i+1).padStart(2,'0')+'</span></td><td><div class="ov-name"><div class="ov-av">'+(i+1)+'</div><span id="ov-name-'+i+'" style="font-size:13px;font-weight:700">'+nm+'</span></div></td><td><span class="ov-num" id="ov0-'+i+'">-</span></td><td><span class="ov-num" id="ov1-'+i+'">-</span></td><td><span class="ov-num" id="ov2-'+i+'">-</span></td><td><span class="ov-num" id="ov3-'+i+'">-</span></td><td><span class="ov-num" id="ov4-'+i+'">-</span></td>';
+    tbody.appendChild(tr);
+  });
+}
+function buildSidebarPersons(){
+  ['lab','follow'].forEach(type=>{
+    const list=document.getElementById('plist-'+type);
+    list.innerHTML='';
+    state.persons.forEach((p,i)=>{
+      const nm=p.lab.name||p.follow.name||('شخص '+(i+1));
+      const d=document.createElement('div');
+      d.className='sb-person'+(i===0?' active':'');
+      d.id='sbp-'+type+'-'+i;
+      d.innerHTML='<div class="av">'+(i+1)+'</div><span id="sbp-lbl-'+type+'-'+i+'">'+nm+'</span>';
+      d.onclick=()=>selectPerson(i);
+      list.appendChild(d);
+    });
+  });
+}
+function rebuildPersonUI(i){
+  ['lab','follow'].forEach(type=>{
+    const list=document.getElementById('plist-'+type);
+    const nm=state.persons[i].lab.name||state.persons[i].follow.name||('شخص '+(i+1));
+    const d=document.createElement('div');
+    d.className='sb-person';d.id='sbp-'+type+'-'+i;
+    d.innerHTML='<div class="av">'+(i+1)+'</div><span id="sbp-lbl-'+type+'-'+i+'">'+nm+'</span>';
+    d.onclick=()=>selectPerson(i);
+    list.appendChild(d);
+  });
+  const tbody=document.getElementById('ov-body');
+  const tr=document.createElement('tr');tr.id='ov-row-'+i;
+  tr.innerHTML='<td><span style="font-family:Space Mono,monospace;color:var(--muted);font-size:11px">'+String(i+1).padStart(2,'0')+'</span></td><td><div class="ov-name"><div class="ov-av">'+(i+1)+'</div><span id="ov-name-'+i+'" style="font-size:13px;font-weight:700">شخص '+(i+1)+'</span></div></td><td><span class="ov-num" id="ov0-'+i+'">-</span></td><td><span class="ov-num" id="ov1-'+i+'">-</span></td><td><span class="ov-num" id="ov2-'+i+'">-</span></td><td><span class="ov-num" id="ov3-'+i+'">-</span></td><td><span class="ov-num" id="ov4-'+i+'">-</span></td>';
+  tbody.appendChild(tr);
+  buildLabBlock(i);
+  buildFollowBlock(i);
+}
+
+/* LAB */
+function buildLabBlock(i){
+  const cont=document.getElementById('lab-cont');
+  const s=state.persons[i].lab;
+  const d=document.createElement('div');
+  d.className='pblock';d.id='lab-p-'+i;d.style.display=i===0?'block':'none';
+  const nm=s.name||('شخص '+(i+1));
+  d.innerHTML='<div class="pstrip"><div class="av-big">'+(i+1)+'</div><div><h3 id="lab-hd-'+i+'">'+nm+'</h3><span>بطاقة تسجيل بيانات المختبر</span></div></div><div class="card"><div class="card-head"><div class="dot-a"></div><h3>البيانات الشخصية والتعريفية</h3></div><div class="card-body"><div class="fg"><div class="f"><label>كود المختبر</label><input type="text" value="'+esc(s.code)+'" placeholder="الكود" oninput="upL('+i+',\'code\',this.value)"/></div><div class="f"><label>الاسم الكامل</label><input type="text" value="'+esc(s.name)+'" placeholder="الاسم" oninput="upL('+i+',\'name\',this.value);syncName('+i+',this.value)"/></div><div class="f"><label>السن (سنوات)</label><input type="number" value="'+esc(s.age)+'" placeholder="السن" oninput="upL('+i+',\'age\',this.value)"/></div><div class="f"><label>تاريخ الميلاد</label><input type="date" value="'+esc(s.dob)+'" oninput="upL('+i+',\'dob\',this.value)"/></div><div class="f"><label>الجنس</label><select onchange="upL('+i+',\'gender\',this.value)"><option value="" '+(s.gender?'':'selected')+'>اختر...</option><option value="ذكر" '+(s.gender==='ذكر'?'selected':'')+'>ذكر</option><option value="انثى" '+(s.gender==='انثى'?'selected':'')+'>انثى</option></select></div><div class="f"><label>المرحلة العمرية</label><input type="text" value="'+esc(s.ageGroup)+'" placeholder="شباب / ناشئين" oninput="upL('+i+',\'ageGroup\',this.value)"/></div><div class="f full"><label>العنوان</label><input type="text" value="'+esc(s.address)+'" placeholder="العنوان التفصيلي" oninput="upL('+i+',\'address\',this.value)"/></div><div class="f"><label>وسائل التواصل</label><input type="text" value="'+esc(s.contact)+'" placeholder="هاتف / بريد" oninput="upL('+i+',\'contact\',this.value)"/></div><div class="f"><label>مستوى النشاط</label><select onchange="upL('+i+',\'level\',this.value)"><option value="" '+(s.level?'':'selected')+'>اختر...</option><option value="مبتدئ" '+(s.level==='مبتدئ'?'selected':'')+'>مبتدئ</option><option value="متوسط" '+(s.level==='متوسط'?'selected':'')+'>متوسط</option><option value="متقدم" '+(s.level==='متقدم'?'selected':'')+'>متقدم</option><option value="محترف" '+(s.level==='محترف'?'selected':'')+'>محترف</option></select></div><div class="f full"><label>الهدف التدريبي</label><input type="text" value="'+esc(s.goal)+'" placeholder="الهدف..." oninput="upL('+i+',\'goal\',this.value)"/></div></div></div></div><div class="card"><div class="card-head"><div class="dot-a"></div><h3>القياسات الانثروبومترية الاساسية</h3></div><div class="card-body"><div class="fg4"><div class="f"><label>الطول (سم)</label><input type="number" value="'+esc(s.height)+'" placeholder="سم" oninput="upL('+i+',\'height\',this.value)"/></div><div class="f"><label>الوزن (كجم)</label><input type="number" value="'+esc(s.weight)+'" placeholder="كجم" oninput="upL('+i+',\'weight\',this.value)"/></div><div class="f"><label>تاريخ التسجيل</label><input type="date" value="'+esc(s.regDate)+'" oninput="upL('+i+',\'regDate\',this.value)"/></div><div class="f"><label>اسم المسجّل</label><input type="text" value="'+esc(s.recorder)+'" placeholder="اسم الباحث" oninput="upL('+i+',\'recorder\',this.value)"/></div></div></div></div>';
+  cont.appendChild(d);
+}
+function esc(v){return(v||'').toString().replace(/"/g,'&quot;');}
+function upL(i,k,v){state.persons[i].lab[k]=v;saveState();}
+
+/* FOLLOW */
+function buildFollowBlock(i){
+  const cont=document.getElementById('follow-cont');
+  const s=state.persons[i].follow;
+  const nm=s.name||state.persons[i].lab.name||('شخص '+(i+1));
+  const rows=TESTS_DEF.map((t,r)=>{
+    const tr=s.tries[r]||['','',''];
+    return '<tr><td><span class="tag '+t.cls+'">'+t.emoji+' '+t.label+'</span></td><td style="color:var(--muted);font-size:11.5px">'+t.name+'</td><td><input type="number" step="'+t.step+'" value="'+esc(tr[0])+'" placeholder="-" id="v0-'+i+'-'+r+'" oninput="setTry('+i+','+r+',0,this.value)"/></td><td><input type="number" step="'+t.step+'" value="'+esc(tr[1])+'" placeholder="-" id="v1-'+i+'-'+r+'" oninput="setTry('+i+','+r+',1,this.value)"/></td><td><input type="number" step="'+t.step+'" value="'+esc(tr[2])+'" placeholder="-" id="v2-'+i+'-'+r+'" oninput="setTry('+i+','+r+',2,this.value)"/></td><td class="best-cell" id="best-'+i+'-'+r+'">-</td><td style="color:var(--muted);font-size:10.5px;font-family:Space Mono,monospace">'+t.unit+'</td></tr>';
+  }).join('');
+  const d=document.createElement('div');
+  d.className='pblock';d.id='follow-p-'+i;d.style.display=i===0?'block':'none';
+  d.innerHTML='<div class="pstrip"><div class="av-big">'+(i+1)+'</div><div><h3 id="follow-hd-'+i+'">'+nm+'</h3><span>استمارة متابعة بدنية فردية شاملة</span></div></div><div class="card"><div class="card-head"><div class="dot-a"></div><h3>البيانات الاساسية للاعب</h3></div><div class="card-body"><div class="fg"><div class="f"><label>اسم اللاعب</label><input type="text" value="'+esc(s.name)+'" placeholder="الاسم" oninput="upF('+i+',\'name\',this.value);syncName('+i+',this.value)"/></div><div class="f"><label>كود اللاعب</label><input type="text" value="'+esc(s.code)+'" placeholder="الكود" oninput="upF('+i+',\'code\',this.value)"/></div><div class="f"><label>العمر الزمني</label><input type="number" value="'+esc(s.age)+'" placeholder="سنوات" oninput="upF('+i+',\'age\',this.value)"/></div><div class="f"><label>تاريخ الميلاد</label><input type="date" value="'+esc(s.dob)+'" oninput="upF('+i+',\'dob\',this.value)"/></div><div class="f"><label>العمر التدريبي</label><input type="text" value="'+esc(s.trainAge)+'" placeholder="مثال: 3 سنوات" oninput="upF('+i+',\'trainAge\',this.value)"/></div><div class="f"><label>مركز اللعب</label><input type="text" value="'+esc(s.position)+'" placeholder="المركز الرياضي" oninput="upF('+i+',\'position\',this.value)"/></div><div class="f"><label>الطول (سم)</label><input type="number" value="'+esc(s.height)+'" placeholder="سم" oninput="upF('+i+',\'height\',this.value)"/></div><div class="f"><label>تاريخ الاختبار</label><input type="date" value="'+esc(s.testDate)+'" oninput="upF('+i+',\'testDate\',this.value)"/></div></div></div></div><div class="stats-strip"><div class="sbox sp"><div class="ico">⚡</div><div class="val" id="sb0-'+i+'">-</div><div class="lbl">السرعة (ث)</div></div><div class="sbox en"><div class="ico">🔥</div><div class="val" id="sb1-'+i+'">-</div><div class="lbl">التحمل (عدد)</div></div><div class="sbox pw"><div class="ico">💥</div><div class="val" id="sb2-'+i+'">-</div><div class="lbl">القدرة (سم)</div></div><div class="sbox ag"><div class="ico">🏃</div><div class="val" id="sb3-'+i+'">-</div><div class="lbl">الرشاقة (ث)</div></div><div class="sbox fl"><div class="ico">🤸</div><div class="val" id="sb4-'+i+'">-</div><div class="lbl">المرونة (سم)</div></div></div><div class="card"><div class="card-head"><div class="dot-a"></div><h3>نتائج الاختبارات البدنية — 3 محاولات + افضل نتيجة</h3></div><div class="card-body" style="padding:0;overflow-x:auto"><table class="rt"><thead><tr><th>القدرة البدنية</th><th>الاختبار</th><th>محاولة 1</th><th>محاولة 2</th><th>محاولة 3</th><th>افضل نتيجة</th><th>الوحدة</th></tr></thead><tbody>'+rows+'</tbody></table></div></div><div class="card" style="margin-top:14px"><div class="card-head"><div class="dot-a"></div><h3>الملاحظات</h3></div><div class="card-body"><div class="f"><textarea placeholder="اكتب ملاحظاتك هنا..." oninput="upF('+i+',\'notes\',this.value)">'+esc(s.notes)+'</textarea></div></div></div>';
+  cont.appendChild(d);
+  for(let r=0;r<5;r++)recalcBest(i,r);
+}
+function upF(i,k,v){state.persons[i].follow[k]=v;saveState();}
+function setTry(i,r,t,v){
+  if(!state.persons[i].follow.tries[r])state.persons[i].follow.tries[r]=['','',''];
+  state.persons[i].follow.tries[r][t]=v;
+  recalcBest(i,r);saveState();
+}
+function recalcBest(i,r){
+  const vals=(state.persons[i].follow.tries[r]||['','','']).map(v=>parseFloat(v)).filter(v=>!isNaN(v));
+  const bestEl=document.getElementById('best-'+i+'-'+r);
+  let best=null;
+  if(vals.length){best=LB_IDX.includes(r)?Math.min(...vals):Math.max(...vals);if(bestEl)bestEl.textContent=best;}
+  else{if(bestEl)bestEl.textContent='-';}
+  const sb=document.getElementById('sb'+r+'-'+i);if(sb)sb.textContent=best!==null?best:'-';
+  const ov=document.getElementById('ov'+r+'-'+i);if(ov)ov.textContent=best!==null?best:'-';
+}
+function syncName(i,v){
+  const nm=v.trim()||('شخص '+(i+1));
+  ['lab-hd-','follow-hd-'].forEach(p=>{const e=document.getElementById(p+i);if(e)e.textContent=nm;});
+  ['lab','follow'].forEach(t=>{const e=document.getElementById('sbp-lbl-'+t+'-'+i);if(e)e.textContent=nm;});
+  const ov=document.getElementById('ov-name-'+i);if(ov)ov.textContent=nm;
+}
+
+/* ANTHRO */
+function rebuildAnthroTables(){
+  buildAnthroTable('at-len-head','at-len-body',AT_LEN_ROWS,state.anthroLen,'len');
+  buildAnthroTable('at-cir-head','at-cir-body',AT_CIR_ROWS,state.anthroCir,'cir');
+  const cnt=document.getElementById('at-count');
+  if(cnt)cnt.textContent=state.anthroNames.length+' اشخاص';
+}
+function buildAnthroTable(headId,bodyId,rowDefs,data,prefix){
+  const head=document.getElementById(headId);
+  const body=document.getElementById(bodyId);
+  const cols=state.anthroNames.length;
+  // rebuild header
+  head.innerHTML='<th>جزء الجسم</th>';
+  state.anthroNames.forEach((nm,c)=>{
+    const th=document.createElement('th');
+    th.innerHTML='<input class="at-name-inp" type="text" value="'+esc(nm)+'" placeholder="الاسم" oninput="upAN('+c+',this.value)"/>';
+    head.appendChild(th);
+  });
+  // rebuild body
+  body.innerHTML='';
+  rowDefs.forEach((row,ri)=>{
+    const tr=document.createElement('tr');
+    if(row.sep){
+      tr.className='sep';
+      tr.innerHTML='<td colspan="'+(cols+1)+'">'+row.label+'</td>';
+    } else {
+      const vals=data[ri]||Array(cols).fill('');
+      let cells='<td>'+row.label+'</td>';
+      for(let c=0;c<cols;c++){
+        const cls='at-inp'+(row.hi?' hi':'');
+        cells+='<td><input class="'+cls+'" type="number" value="'+esc(vals[c]||'')+'" placeholder="-" oninput="upAT(\''+prefix+'\','+ri+','+c+',this.value)"/></td>';
+      }
+      tr.innerHTML=cells;
+    }
+    body.appendChild(tr);
+  });
+}
+function upAN(c,v){
+  state.anthroNames[c]=v;
+  // update header inputs without full rebuild
+  ['at-len-head','at-cir-head'].forEach(hid=>{
+    const h=document.getElementById(hid);
+    if(h&&h.children[c+1]){
+      const inp=h.children[c+1].querySelector('input');
+      // don't reset value while typing
+    }
+  });
+  saveState();
+}
+function upAT(prefix,ri,ci,v){
+  const arr=prefix==='len'?state.anthroLen:state.anthroCir;
+  if(!arr[ri])arr[ri]=Array(state.anthroNames.length).fill('');
+  arr[ri][ci]=v;
+  saveState();
+}
+
+/* PHOTOS */
+const PH_CATS=['اخرى','اختبار السرعة','اختبار التحمل','اختبار القدرة','اختبار الرشاقة','اختبار المرونة','قياسات انثروبومترية'];
+function handleFiles(files){
+  Array.from(files).forEach(file=>{
+    if(!file.type.startsWith('image/'))return;
+    const reader=new FileReader();
+    reader.onload=e=>{photos.push({src:e.target.result,name:file.name,cat:'اخرى'});renderPhotos();saveState();};
+    reader.readAsDataURL(file);
+  });
+}
+function handleDrop(e){e.preventDefault();document.getElementById('dropZone').classList.remove('drag-over');handleFiles(e.dataTransfer.files);}
+function renderPhotos(){
+  const grid=document.getElementById('ph-grid');
+  const toolbar=document.getElementById('ph-toolbar');
+  const filter=document.getElementById('filterCat').value;
+  const filtered=filter?photos.filter(p=>p.cat===filter):photos;
+  document.getElementById('ph-count').textContent=filtered.length+' صورة';
+  toolbar.style.display=photos.length?'flex':'none';
+  if(!filtered.length){grid.innerHTML='<div class="empty-ph">لا توجد صور 📷</div>';return;}
+  grid.innerHTML=filtered.map(p=>{
+    const ri=photos.indexOf(p);
+    return '<div class="ph-card"><img src="'+p.src+'" alt="'+esc(p.name)+'" onclick="openLB(\''+ri+'\')"/><button class="del-ph" onclick="delPhoto('+ri+')">x</button><div class="pi"><div class="pname">'+p.name+'</div><select onchange="photos['+ri+'].cat=this.value;renderPhotos();saveState()">'+PH_CATS.map(c=>'<option value="'+c+'" '+(p.cat===c?'selected':'')+'>'+c+'</option>').join('')+'</select></div></div>';
+  }).join('');
+}
+function delPhoto(idx){photos.splice(idx,1);renderPhotos();saveState();}
+function clearPhotos(){if(confirm('حذف كل الصور؟')){photos=[];renderPhotos();saveState();}}
+function openLB(idx){document.getElementById('lb-img').src=photos[idx].src;document.getElementById('lb').classList.add('open');}
+function closeLB(){document.getElementById('lb').classList.remove('open');}
+
+/* INIT */
+function init(){
+  applyTheme();
+  document.getElementById('th-'+(state.theme||'auto')).classList.add('on');
+  buildOverview();
+  buildSidebarPersons();
+  state.persons.forEach((_,i)=>{buildLabBlock(i);buildFollowBlock(i);});
+  document.getElementById('lab-p-0').style.display='block';
+  document.getElementById('follow-p-0').style.display='block';
+  rebuildAnthroTables();
+  if(photos.length)renderPhotos();
+}
+window.onload=init;
+</script>
+</body>
+</html
